@@ -15,7 +15,7 @@ Search `index.html` for `EDIT ME` and `todo`. Fill in:
 1. Session days/times, location, age range, group size, cost
 2. Safeguarding (DBS, insurance)
 3. A short personal introduction
-4. The real email address (it appears twice in the Contact section)
+4. The contact form: create a free form at https://formspree.io (sign up with the email address enquiries should go to), then replace `YOUR_FORM_ID` in `index.html` with the form's ID. Until then the form says "This form isn't connected yet" and sends nothing.
 
 ## Publishing on GitHub Pages (free)
 
