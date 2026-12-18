@@ -31,6 +31,7 @@
    blue-dk #005a91   links (6.0:1 on grained paper)
    pink    #ff48b0   shapes only; ink on pink 5.2:1
    yellow  #ffe800   shapes only; ink on yellow 12.9:1
+   error   #b3002d   invalid-field borders (7:1 on white)
 */
 :root {
   color-scheme: light;
@@ -41,6 +42,7 @@
   --blue-dk: #005a91;
   --pink: #ff48b0;
   --yellow: #ffe800;
+  --error: #b3002d;
   --display: "Bowlby One", "Arial Black", Impact, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
   --gutter: clamp(1.1rem, 4vw, 3rem);
@@ -288,9 +290,48 @@ section[id] { scroll-margin-top: 1rem; }
 /* Contact */
 .contact-grid { display: grid; gap: 2.5rem; align-items: center; }
 .contact-copy { max-width: 38rem; }
-.email {
-  display: inline-block; font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 2rem);
-  word-break: break-word; margin-bottom: 1.6rem;
+/* Contact form: a printed slip, like the timetable */
+.contact-form {
+  grid-column: 1 / -1; width: 100%; max-width: 56rem; margin: 0;
+  position: relative; background: var(--sheet); border: 3px solid var(--ink);
+  padding: clamp(1.4rem, 4vw, 2.75rem);
+  box-shadow: 10px 10px 0 var(--pink);
+}
+.cf-fields { display: grid; gap: 1.35rem 1.75rem; }
+.cf-field { display: grid; gap: .4rem; min-width: 0; }
+.cf-field label { font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
+.cf-field input, .cf-field textarea {
+  width: 100%; min-height: 48px; margin: 0;
+  font: inherit; font-size: 1.125rem; line-height: 1.4; color: var(--ink);
+  background: #fff; border: 3px solid var(--ink); border-radius: 0;
+  padding: .55rem .8rem;
+  position: relative; z-index: 51; /* above the paper grain */
+}
+.cf-field textarea { min-height: 9rem; resize: vertical; }
+.cf-field input:focus-visible, .cf-field textarea:focus-visible {
+  outline: 3px solid var(--blue-dk); outline-offset: 3px;
+  box-shadow: 5px 5px 0 var(--yellow);
+}
+.cf-field input:user-invalid, .cf-field textarea:user-invalid {
+  border-color: var(--error); box-shadow: 5px 5px 0 var(--error);
+}
+.cf-hint { margin: 0; font-size: 1rem; line-height: 1.45; }
+.cf-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-send { margin-top: 1.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.cf-send .btn { cursor: pointer; }
+.cf-send .btn:disabled { cursor: progress; transform: none; box-shadow: 3px 3px 0 var(--pink); }
+.cf-privacy { margin: 0; font-size: .95rem; line-height: 1.45; }
+.cf-status { margin: 1rem 0 0; font-weight: 700; }
+.cf-status:empty { display: none; }
+.cf-status.is-error { border-left: 6px solid var(--error); padding-left: .8rem; }
+.cf-thanks {
+  margin: 0; font-family: var(--display); font-size: clamp(1.35rem, 3.2vw, 1.9rem); line-height: 1.2;
+}
+.cf-thanks:focus { outline: none; }
+.cf-thanks:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+@media (min-width: 40rem) {
+  .cf-fields { grid-template-columns: 1fr 1fr; }
+  .cf-field--wide { grid-column: 1 / -1; }
 }
 .talk { width: min(100%, 22rem); justify-self: center; }
 
@@ -582,11 +623,6 @@ section[id] { scroll-margin-top: 1rem; }
         <h2 class="h2 h2--y" id="contact-h"><span>Contact</span></h2>
         <p class="lead">If you think your child might benefit, I’d love to hear from you.</p>
         <p>Tell me a little about them and what you’re looking for, and we can arrange an informal chat.</p>
-        <!-- EDIT ME: replace hello@example.com in BOTH places below -->
-        <a class="email" href="mailto:hello@example.com">hello@example.com</a>
-        <div class="actions">
-          <a class="btn btn--blue" href="mailto:hello@example.com">Email me</a>
-        </div>
       </div>
       <svg class="talk" viewBox="0 0 300 250" aria-hidden="true" focusable="false">
         <path d="M20 30 H220 V150 H90 L52 190 V150 H20 Z" fill="#0078bf"/>
@@ -594,6 +630,42 @@ section[id] { scroll-margin-top: 1rem; }
         <path class="ink-multiply" d="M100 88 H293 V203 H253 V246 L213 203 H100 Z" fill="none" stroke="#ff48b0" stroke-width="4"/>
         <g fill="#1b1e3f"><circle cx="150" cy="140" r="8"/><circle cx="185" cy="140" r="8"/><circle cx="220" cy="140" r="8"/></g>
       </svg>
+      <!-- EDIT ME: create a free form at formspree.io, then replace YOUR_FORM_ID below with the form's ID (e.g. xyzabcd). -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="cf-fields">
+          <div class="cf-field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" required autocomplete="name">
+          </div>
+          <div class="cf-field">
+            <label for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" required autocomplete="email">
+          </div>
+          <div class="cf-field">
+            <label for="cf-phone">Phone (optional)</label>
+            <input id="cf-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="cf-field">
+            <label for="cf-age">Your child’s age (optional)</label>
+            <input id="cf-age" name="child_age" type="text" maxlength="40">
+          </div>
+          <div class="cf-field cf-field--wide">
+            <label for="cf-message">Tell me a little about your child and what you’re looking for</label>
+            <p class="cf-hint" id="cf-message-hint">Please keep it brief and leave out medical details – we can talk about those when we chat.</p>
+            <textarea id="cf-message" name="message" rows="5" required maxlength="2000" aria-describedby="cf-message-hint"></textarea>
+          </div>
+        </div>
+        <div class="cf-honey" aria-hidden="true">
+          <label for="cf-gotcha">Leave this empty</label>
+          <input id="cf-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="_subject" value="New enquiry from the Doing Things Differently website">
+        <div class="cf-send">
+          <button class="btn btn--blue" type="submit">Send message</button>
+          <p class="cf-privacy">Your details are only used to reply to your enquiry.</p>
+        </div>
+        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -605,5 +677,32 @@ section[id] { scroll-margin-top: 1rem; }
   </div>
 </footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+{
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("cf-status");
+  const button = form.querySelector('button[type="submit"]');
+  const label = button.textContent;
+  const say = (msg, isError) => { status.textContent = msg; status.classList.toggle("is-error", !!isError); };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.action.includes("YOUR_FORM_ID")) { say("This form isn’t connected yet.", true); return; }
+    button.disabled = true; button.textContent = "Sending…"; say("");
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      const thanks = document.createElement("p");
+      thanks.className = "cf-thanks"; thanks.tabIndex = -1;
+      thanks.textContent = "Thank you – your message has been sent. I’ll be in touch soon.";
+      form.replaceChildren(thanks);
+      thanks.focus();
+    } catch (err) {
+      button.disabled = false; button.textContent = label;
+      say("Sorry, something went wrong. Please try again in a few minutes.", true);
+    }
+  });
+}
+</script>
 </body>
 </html>

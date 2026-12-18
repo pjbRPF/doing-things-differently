@@ -237,8 +237,33 @@ h3{font-size:1.3rem;line-height:var(--r);margin:0}
 }
 
 /* contact */
-.contact .email{font-family:var(--display);font-size:clamp(1.35rem, 4.6vw, 2.6rem);line-height:1.2;display:inline-block;margin-bottom:var(--r);color:var(--ink);text-decoration-color:var(--marker);text-decoration-thickness:.18em;text-underline-offset:.18em;overflow-wrap:anywhere}
-.contact .email:hover{text-decoration-thickness:.35em;text-underline-offset:-.02em}
+.cf{max-width:46rem;margin:0 0 var(--r)}
+.cf-grid{display:grid;grid-template-columns:1fr;gap:0 2rem}
+@media (min-width:640px){.cf-grid{grid-template-columns:1fr 1fr}}
+.cf-field{margin:0 0 calc(var(--r) * .5);min-width:0}
+.cf-field.full{margin-bottom:var(--r)}
+.cf-field.full{grid-column:1 / -1}
+.cf label{display:block;font-weight:700;line-height:var(--r);margin:0}
+.cf input:not([type=hidden]),.cf textarea{
+  display:block;width:100%;height:calc(var(--r) * 1.5);min-height:44px;margin:0;
+  font:inherit;font-size:1.125rem;line-height:1.5;color:var(--ink);
+  background:var(--paper);
+  border:2px solid var(--ink);border-radius:3px 10px 4px 12px / 12px 4px 10px 3px;
+  padding:.55rem .8rem;
+}
+.cf textarea{resize:vertical;height:calc(var(--r) * 5);min-height:calc(var(--r) * 3);line-height:var(--r);padding-top:calc(var(--r) * .5 - 2px)}
+.cf input:focus-visible,.cf textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px;box-shadow:4px 4px 0 var(--marker)}
+.cf input:user-invalid,.cf textarea:user-invalid{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.cf .hint{display:block;font-family:var(--hand);color:var(--biro);font-size:1.3rem;line-height:var(--r);margin:0;transform:rotate(-.6deg);transform-origin:left}
+.cf-trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.cf .btn{cursor:pointer;font-family:var(--body)}
+.cf .btn:disabled{cursor:progress;opacity:.75;transform:none;box-shadow:5px 5px 0 var(--marker)}
+.cf-privacy{font-size:.95rem;color:var(--ink);margin:0}
+.cf-status{font-weight:700;color:var(--red);margin:0;min-height:var(--r)}
+.cf-status:empty{min-height:0}
+.cf-thanks{font-family:var(--display);font-size:clamp(1.35rem, 3.4vw, 2.2rem);line-height:1.25;max-width:30ch;margin:0 0 var(--r)}
+.cf-thanks:focus{outline:none}
+.cf-thanks:focus-visible{outline:3px solid var(--red);outline-offset:6px}
 
 /* footer: the back cover */
 .cover{background:var(--ink);color:#fff;padding-top:calc(var(--r) * 1.5);padding-bottom:calc(var(--r) * 1.5)}
@@ -432,11 +457,42 @@ h3{font-size:1.3rem;line-height:var(--r);margin:0}
     </svg>
     <h2 id="contact-title">Contact</h2>
     <p class="measure">If you think your child might benefit, I’d love to hear from you. Tell me a little about them and what you’re looking for, and we can arrange an informal chat.</p>
-    <!-- EDIT ME: replace hello@example.com in BOTH places below (link text and both mailto links) -->
-    <p><a class="email" href="mailto:hello@example.com">hello@example.com</a></p>
-    <p><a class="btn" href="mailto:hello@example.com">Email me
-      <svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M3 13 C12 11 22 13 34 12 M26 4 C30 7 33 10 36 12 C32 15 29 18 26 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a></p>
+    <!-- EDIT ME: create a free form at formspree.io, then replace YOUR_FORM_ID below with the form's ID (e.g. xyzabcd). -->
+    <form id="contact-form" class="cf" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="cf-grid">
+        <p class="cf-field">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </p>
+        <p class="cf-field">
+          <label for="cf-email">Your email</label>
+          <input id="cf-email" name="email" type="email" required autocomplete="email">
+        </p>
+        <p class="cf-field">
+          <label for="cf-phone">Phone (optional)</label>
+          <input id="cf-phone" name="phone" type="tel" autocomplete="tel">
+        </p>
+        <p class="cf-field">
+          <label for="cf-age">Your child’s age (optional)</label>
+          <input id="cf-age" name="child_age" type="text" maxlength="40">
+        </p>
+        <p class="cf-field full">
+          <label for="cf-message">Tell me a little about your child and what you’re looking for</label>
+          <span class="hint" id="cf-message-hint">Please keep it brief and leave out medical details – we can talk about those when we chat.</span>
+          <textarea id="cf-message" name="message" rows="5" required maxlength="2000" aria-describedby="cf-message-hint"></textarea>
+        </p>
+      </div>
+      <div class="cf-trap" aria-hidden="true">
+        <label for="cf-gotcha">Leave this empty</label>
+        <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="_subject" value="New enquiry from the Doing Things Differently website">
+      <p><button class="btn" type="submit">Send message
+        <svg viewBox="0 0 40 24" aria-hidden="true" focusable="false"><path d="M3 13 C12 11 22 13 34 12 M26 4 C30 7 33 10 36 12 C32 15 29 18 26 21" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button></p>
+      <p class="cf-privacy">Your details are only used to reply to your enquiry.</p>
+      <p id="cf-status" class="cf-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 
@@ -453,6 +509,33 @@ document.getElementById("year").textContent=new Date().getFullYear();
 function snap(){var r=parseFloat(getComputedStyle(document.documentElement).fontSize)*2;
 els.forEach(function(e){e.style.minHeight="";var h=e.getBoundingClientRect().height;e.style.minHeight=Math.ceil(h/r-0.02)*r+"px"})}
 snap();if(document.fonts)document.fonts.ready.then(snap);addEventListener("resize",snap)})();
+/* contact form: send in the background when JavaScript is available */
+{
+  const form=document.getElementById("contact-form");
+  if(form){
+    const btn=form.querySelector('button[type="submit"]');
+    const status=document.getElementById("cf-status");
+    const btnHTML=btn.innerHTML;
+    form.addEventListener("submit",async function(e){
+      e.preventDefault();
+      status.textContent="";
+      if(form.action.indexOf("YOUR_FORM_ID")!==-1){status.textContent="This form isn\u2019t connected yet.";return}
+      btn.disabled=true;btn.textContent="Sending\u2026";
+      try{
+        const res=await fetch(form.action,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}});
+        if(!res.ok)throw new Error("Request failed");
+        form.reset();
+        const thanks=document.createElement("p");
+        thanks.className="cf-thanks";thanks.tabIndex=-1;
+        thanks.textContent="Thank you \u2013 your message has been sent. I\u2019ll be in touch soon.";
+        form.replaceWith(thanks);thanks.focus();
+      }catch(err){
+        btn.disabled=false;btn.innerHTML=btnHTML;
+        status.textContent="Sorry, something went wrong. Please try again in a few minutes.";
+      }
+    });
+  }
+}
 </script>
 </body>
 </html>
