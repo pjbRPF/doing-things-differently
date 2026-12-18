@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doing Things Differently</title>
+<meta name="claude:search" content="A one-page website for a small education service offering daytime learning sessions for home-educated children and children with SEND or school-related anxiety. Visitors read about the approach, who it is for, session details and how to get in touch. Warm illustrated look with green shoots, a terracotta plant and soft sunlit colours.">
+<meta name="description" content="Daytime learning for home-educated children and children with SEND, anxiety or school avoidance. Led by a qualified primary teacher with SENCO experience.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Lexend;src:url(fonts/lexend-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{color-scheme:light;--bg:#fffaf1;--ink:#1f2a22;--soft:#4a5a4e;--panel:#f3ead9;--green:#3d5a3a;--terra:#a94b31;--line:#e3d8c3;--todo-bg:#fff1b8;--todo-ink:#5b4300;--focus:#1f2a22;--on-green:#f7f1e4;--btn:#a94b31;--ochre:#e0a73f;}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161d18;--ink:#efe9dd;--soft:#b9c2b6;--panel:#1f2921;--green:#26372a;--terra:#e58b6b;--line:#334036;--todo-bg:#4a3f12;--todo-ink:#ffe58a;--focus:#e0a73f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161d18;--ink:#efe9dd;--soft:#b9c2b6;--panel:#1f2921;--green:#26372a;--terra:#e58b6b;--line:#334036;--todo-bg:#4a3f12;--todo-ink:#ffe58a;--focus:#e0a73f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Atkinson,"Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:21px;font-weight:500}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--terra);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.values :focus-visible,.contact :focus-visible,.quote :focus-visible,footer :focus-visible{outline-color:#ffd58a}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:9}
+.skip:focus{left:8px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,18px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 19px/1.1 Lexend,sans-serif}
+.brand img{width:40px;height:40px}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;display:inline-block}
+nav a:hover{color:var(--terra)}
+@media (max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(#f6d9a0,#fbf1df);color:#1f2a22;padding:0;overflow:hidden}
+.hero .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding-inline:max(5vw,18px)}
+.hero .copy{padding-block:clamp(40px,6vw,88px)}
+.hero h1{color:#2f4a30}
+.hero .tag{font:500 clamp(20px,2.4vw,26px)/1.3 Lexend,sans-serif;color:#8f3d26;margin-bottom:.9em}
+.hero p{color:#2c3a30}
+.hero .art{align-self:end;display:flex;margin-right:calc(-1*max(5vw,18px))}
+.hero .art svg{width:100%;height:auto}
+@media (min-width:821px){.hero .art svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:0}.hero .art{margin-inline:calc(-1*max(5vw,18px))}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--btn);color:#fff;text-decoration:none;font:500 17px/1 Lexend,sans-serif}
+.btn:hover{background:#8f3d26}
+.btn.ghost{background:transparent;color:#2f4a30;box-shadow:inset 0 0 0 2px #2f4a30}
+.btn.ghost:hover{background:#2f4a30;color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+/* approach */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px)}
+.two h2{color:var(--terra)}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.5}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+
+/* values */
+.values{background:var(--green);color:var(--on-green)}
+.values h2{color:var(--on-green)}
+.values p{color:#e3ddcf}
+.vgrid{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.vgrid li{background:rgba(255,255,255,.07);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;font:500 19px/1.2 Lexend,sans-serif}
+.vgrid svg{width:34px;height:34px}
+.values .note{margin-top:28px;font-size:18px}
+
+/* who */
+.who h2{max-width:22ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border-radius:22px;padding:26px 24px}
+.card p{margin:0;color:var(--soft)}
+.card .dot{width:14px;height:14px;border-radius:50%;margin-bottom:14px}
+
+/* sessions */
+.sessions{background:var(--panel)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 32px;margin:28px 0 0;padding:0}
+.facts div{border-top:2px solid var(--line);padding:16px 0 20px}
+.facts dt{font:500 15px/1.3 Lexend,sans-serif;color:var(--soft);margin-bottom:4px}
+.facts dd{margin:0;font-size:19px}
+.todo{background:var(--todo-bg);color:var(--todo-ink);border-radius:6px;padding:1px 8px;font-size:16px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about .mark{width:clamp(120px,16vw,200px)}
+@media (max-width:640px){.about .wrap{grid-template-columns:1fr}.about .mark{width:110px}}
+
+/* quote */
+.quote{background:var(--terra);color:#fff;text-align:center}
+:root .quote{background:#a94b31}
+.quote blockquote{margin:0 auto;max-width:28ch;font:500 clamp(26px,3.6vw,40px)/1.25 Lexend,sans-serif}
+
+/* contact */
+.contact{background:var(--green);color:var(--on-green)}
+.contact h2{color:var(--on-green)}
+.contact p{color:#e3ddcf}
+.contact a{color:#ffd58a}
+.contact .btn{background:#f7f1e4;color:#2f4a30}
+.contact .btn:hover{background:#fff}
+.contact .addr{font:500 clamp(20px,2.6vw,28px)/1.3 Lexend,sans-serif;overflow-wrap:anywhere;margin-bottom:20px}
+
+footer{background:var(--green);color:#cfc8b8;border-top:1px solid rgba(255,255,255,.12);padding:22px max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="40" height="40">Doing Things Differently</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#who">Who it’s for</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Doing Things Differently</h1>
+      <p class="tag">The world is changing. It’s time education did too.</p>
+      <p>A few hours of calm, personalised daytime learning for children who are home educated, have SEND, or are experiencing anxiety or school avoidance.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" href="#approach">Our approach</a>
+      </div>
+    </div>
+    <div class="art">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="hero-t" preserveAspectRatio="xMidYMax meet"><title id="hero-t">Rows of matching green shoots on rolling hills, with one taller terracotta plant growing its own way towards the sun</title><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a0"/><stop offset="1" stop-color="#fbf1df"/></linearGradient><linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f5e"/><stop offset="1" stop-color="#55744a"/></linearGradient></defs><circle cx="610" cy="140" r="78" fill="#f3c26a" opacity=".55"/><circle cx="610" cy="140" r="52" fill="#eeb04a"/><path d="M0 560 L0 337.7 L20 340.2 L40 342.6 L60 344.8 L80 346.9 L100 348.8 L120 350.6 L140 352.1 L160 353.4 L180 354.4 L200 355.2 L220 355.7 L240 356.0 L260 356.0 L280 355.7 L300 355.1 L320 354.3 L340 353.2 L360 351.9 L380 350.4 L400 348.6 L420 346.7 L440 344.6 L460 342.3 L480 339.9 L500 337.4 L520 334.8 L540 332.2 L560 329.6 L580 326.9 L600 324.3 L620 321.7 L640 319.3 L660 316.9 L680 314.7 L700 312.6 L720 310.7 L740 309.1 L760 307.6 L780 306.4 L800 305.4 L800 560Z" fill="#c9d3b4"/><path d="M14.0 345.4 C10.8 339.0 12.1 333.4 14.0 329.4 C15.9 333.4 17.2 339.0 14.0 345.4Z" fill="#b3c19c"/><path d="M40.0 348.6 C36.8 342.2 38.1 336.6 40.0 332.6 C41.9 336.6 43.2 342.2 40.0 348.6Z" fill="#b3c19c"/><path d="M66.0 351.5 C62.8 345.1 64.1 339.5 66.0 335.5 C67.9 339.5 69.2 345.1 66.0 351.5Z" fill="#b3c19c"/><path d="M92.0 354.1 C88.8 347.7 90.1 342.1 92.0 338.1 C93.9 342.1 95.2 347.7 92.0 354.1Z" fill="#b3c19c"/><path d="M118.0 356.4 C114.8 350.0 116.1 344.4 118.0 340.4 C119.9 344.4 121.2 350.0 118.0 356.4Z" fill="#b3c19c"/><path d="M144.0 358.4 C140.8 352.0 142.1 346.4 144.0 342.4 C145.9 346.4 147.2 352.0 144.0 358.4Z" fill="#b3c19c"/><path d="M170.0 359.9 C166.8 353.5 168.1 347.9 170.0 343.9 C171.9 347.9 173.2 353.5 170.0 359.9Z" fill="#b3c19c"/><path d="M196.0 361.1 C192.8 354.7 194.1 349.1 196.0 345.1 C197.9 349.1 199.2 354.7 196.0 361.1Z" fill="#b3c19c"/><path d="M222.0 361.8 C218.8 355.4 220.1 349.8 222.0 345.8 C223.9 349.8 225.2 355.4 222.0 361.8Z" fill="#b3c19c"/><path d="M248.0 362.0 C244.8 355.6 246.1 350.0 248.0 346.0 C249.9 350.0 251.2 355.6 248.0 362.0Z" fill="#b3c19c"/><path d="M274.0 361.8 C270.8 355.4 272.1 349.8 274.0 345.8 C275.9 349.8 277.2 355.4 274.0 361.8Z" fill="#b3c19c"/><path d="M300.0 361.1 C296.8 354.7 298.1 349.1 300.0 345.1 C301.9 349.1 303.2 354.7 300.0 361.1Z" fill="#b3c19c"/><path d="M326.0 360.0 C322.8 353.6 324.1 348.0 326.0 344.0 C327.9 348.0 329.2 353.6 326.0 360.0Z" fill="#b3c19c"/><path d="M352.0 358.5 C348.8 352.1 350.1 346.5 352.0 342.5 C353.9 346.5 355.2 352.1 352.0 358.5Z" fill="#b3c19c"/><path d="M378.0 356.6 C374.8 350.2 376.1 344.6 378.0 340.6 C379.9 344.6 381.2 350.2 378.0 356.6Z" fill="#b3c19c"/><path d="M404.0 354.3 C400.8 347.9 402.1 342.3 404.0 338.3 C405.9 342.3 407.2 347.9 404.0 354.3Z" fill="#b3c19c"/><path d="M430.0 351.7 C426.8 345.3 428.1 339.7 430.0 335.7 C431.9 339.7 433.2 345.3 430.0 351.7Z" fill="#b3c19c"/><path d="M456.0 348.8 C452.8 342.4 454.1 336.8 456.0 332.8 C457.9 336.8 459.2 342.4 456.0 348.8Z" fill="#b3c19c"/><path d="M482.0 345.7 C478.8 339.3 480.1 333.7 482.0 329.7 C483.9 333.7 485.2 339.3 482.0 345.7Z" fill="#b3c19c"/><path d="M508.0 342.4 C504.8 336.0 506.1 330.4 508.0 326.4 C509.9 330.4 511.2 336.0 508.0 342.4Z" fill="#b3c19c"/><path d="M534.0 339.0 C530.8 332.6 532.1 327.0 534.0 323.0 C535.9 327.0 537.2 332.6 534.0 339.0Z" fill="#b3c19c"/><path d="M560.0 335.6 C556.8 329.2 558.1 323.6 560.0 319.6 C561.9 323.6 563.2 329.2 560.0 335.6Z" fill="#b3c19c"/><path d="M586.0 332.1 C582.8 325.7 584.1 320.1 586.0 316.1 C587.9 320.1 589.2 325.7 586.0 332.1Z" fill="#b3c19c"/><path d="M612.0 328.7 C608.8 322.3 610.1 316.7 612.0 312.7 C613.9 316.7 615.2 322.3 612.0 328.7Z" fill="#b3c19c"/><path d="M638.0 325.5 C634.8 319.1 636.1 313.5 638.0 309.5 C639.9 313.5 641.2 319.1 638.0 325.5Z" fill="#b3c19c"/><path d="M664.0 322.5 C660.8 316.1 662.1 310.5 664.0 306.5 C665.9 310.5 667.2 316.1 664.0 322.5Z" fill="#b3c19c"/><path d="M690.0 319.6 C686.8 313.2 688.1 307.6 690.0 303.6 C691.9 307.6 693.2 313.2 690.0 319.6Z" fill="#b3c19c"/><path d="M716.0 317.1 C712.8 310.7 714.1 305.1 716.0 301.1 C717.9 305.1 719.2 310.7 716.0 317.1Z" fill="#b3c19c"/><path d="M742.0 314.9 C738.8 308.5 740.1 302.9 742.0 298.9 C743.9 302.9 745.2 308.5 742.0 314.9Z" fill="#b3c19c"/><path d="M768.0 313.1 C764.8 306.7 766.1 301.1 768.0 297.1 C769.9 301.1 771.2 306.7 768.0 313.1Z" fill="#b3c19c"/><path d="M794.0 311.7 C790.8 305.3 792.1 299.7 794.0 295.7 C795.9 299.7 797.2 305.3 794.0 311.7Z" fill="#b3c19c"/><path d="M0 560 L0 424.3 L20 422.6 L40 420.9 L60 418.9 L80 416.8 L100 414.6 L120 412.3 L140 409.9 L160 407.4 L180 404.9 L200 402.3 L220 399.7 L240 397.2 L260 394.6 L280 392.1 L300 389.6 L320 387.2 L340 384.9 L360 382.7 L380 380.7 L400 378.8 L420 377.0 L440 375.4 L460 374.0 L480 372.8 L500 371.8 L520 371.1 L540 370.5 L560 370.1 L580 370.0 L600 370.1 L620 370.4 L640 370.9 L660 371.7 L680 372.7 L700 373.8 L720 375.2 L740 376.8 L760 378.5 L780 380.4 L800 382.4 L800 560Z" fill="#9cb38a"/><path d="M20.0 430.6 C14.5 419.4 16.7 409.6 20.0 402.6 C23.3 409.6 25.5 419.4 20.0 430.6Z" fill="#83a073"/><path d="M58.0 427.1 C52.5 415.9 54.7 406.1 58.0 399.1 C61.3 406.1 63.5 415.9 58.0 427.1Z" fill="#83a073"/><path d="M96.0 423.1 C90.5 411.9 92.7 402.1 96.0 395.1 C99.3 402.1 101.5 411.9 96.0 423.1Z" fill="#83a073"/><path d="M134.0 418.6 C128.5 407.4 130.7 397.6 134.0 390.6 C137.3 397.6 139.5 407.4 134.0 418.6Z" fill="#83a073"/><path d="M172.0 413.9 C166.5 402.7 168.7 392.9 172.0 385.9 C175.3 392.9 177.5 402.7 172.0 413.9Z" fill="#83a073"/><path d="M210.0 409.0 C204.5 397.8 206.7 388.0 210.0 381.0 C213.3 388.0 215.5 397.8 210.0 409.0Z" fill="#83a073"/><path d="M248.0 404.1 C242.5 392.9 244.7 383.1 248.0 376.1 C251.3 383.1 253.5 392.9 248.0 404.1Z" fill="#83a073"/><path d="M286.0 399.3 C280.5 388.1 282.7 378.3 286.0 371.3 C289.3 378.3 291.5 388.1 286.0 399.3Z" fill="#83a073"/><path d="M324.0 394.7 C318.5 383.5 320.7 373.7 324.0 366.7 C327.3 373.7 329.5 383.5 324.0 394.7Z" fill="#83a073"/><path d="M362.0 390.5 C356.5 379.3 358.7 369.5 362.0 362.5 C365.3 369.5 367.5 379.3 362.0 390.5Z" fill="#83a073"/><path d="M400.0 386.8 C394.5 375.6 396.7 365.8 400.0 358.8 C403.3 365.8 405.5 375.6 400.0 386.8Z" fill="#83a073"/><path d="M438.0 383.6 C432.5 372.4 434.7 362.6 438.0 355.6 C441.3 362.6 443.5 372.4 438.0 383.6Z" fill="#83a073"/><path d="M476.0 381.1 C470.5 369.9 472.7 360.1 476.0 353.1 C479.3 360.1 481.5 369.9 476.0 381.1Z" fill="#83a073"/><path d="M514.0 379.3 C508.5 368.1 510.7 358.3 514.0 351.3 C517.3 358.3 519.5 368.1 514.0 379.3Z" fill="#83a073"/><path d="M552.0 378.2 C546.5 367.0 548.7 357.2 552.0 350.2 C555.3 357.2 557.5 367.0 552.0 378.2Z" fill="#83a073"/><path d="M590.0 378.0 C584.5 366.8 586.7 357.0 590.0 350.0 C593.3 357.0 595.5 366.8 590.0 378.0Z" fill="#83a073"/><path d="M628.0 378.6 C622.5 367.4 624.7 357.6 628.0 350.6 C631.3 357.6 633.5 367.4 628.0 378.6Z" fill="#83a073"/><path d="M666.0 380.0 C660.5 368.8 662.7 359.0 666.0 352.0 C669.3 359.0 671.5 368.8 666.0 380.0Z" fill="#83a073"/><path d="M704.0 382.1 C698.5 370.9 700.7 361.1 704.0 354.1 C707.3 361.1 709.5 370.9 704.0 382.1Z" fill="#83a073"/><path d="M742.0 384.9 C736.5 373.7 738.7 363.9 742.0 356.9 C745.3 363.9 747.5 373.7 742.0 384.9Z" fill="#83a073"/><path d="M780.0 388.4 C774.5 377.2 776.7 367.4 780.0 360.4 C783.3 367.4 785.5 377.2 780.0 388.4Z" fill="#83a073"/><path d="M0 560 L0 491.7 L20 491.9 L40 492.0 L60 492.0 L80 491.9 L100 491.6 L120 491.3 L140 490.9 L160 490.3 L180 489.7 L200 488.9 L220 488.1 L240 487.1 L260 486.1 L280 485.0 L300 483.9 L320 482.6 L340 481.3 L360 479.9 L380 478.5 L400 477.1 L420 475.6 L440 474.1 L460 472.5 L480 471.0 L500 469.4 L520 467.9 L540 466.3 L560 464.8 L580 463.3 L600 461.9 L620 460.4 L640 459.1 L660 457.7 L680 456.5 L700 455.3 L720 454.2 L740 453.1 L760 452.2 L780 451.3 L800 450.5 L800 560Z" fill="url(#h3)"/><path d="M560 484.82161470042803 q60 -6 130 2 q-60 12 -130 -2Z" fill="#3f5a37" opacity=".55"/><path d="M560 484.82161470042803 C554 374.82161470042803 570 294.82161470042803 620 214.82161470042803" fill="none" stroke="#b2563a" stroke-width="11" stroke-linecap="round"/><path d="M563 464.82161470042803 C558 374.82161470042803 572 299.82161470042803 618 222.82161470042803" fill="none" stroke="#d27a58" stroke-width="3" stroke-linecap="round"/><path d="M562 364.82161470042803 Q523.8 298.6 452 324.82161470042803 Q490.2 391.0 562 364.82161470042803Z" fill="#e2a43c"/><path d="M562 364.82161470042803 Q512.0 331.0 452 324.82161470042803" fill="none" stroke="#f3c86e" stroke-width="2.5" stroke-linecap="round"/><path d="M568 309.82161470042803 Q643.6 326.4 673 254.82161470042803 Q597.4 238.2 568 309.82161470042803Z" fill="#c0603f"/><path d="M568 309.82161470042803 Q627.4 295.6 673 254.82161470042803" fill="none" stroke="#de8a67" stroke-width="2.5" stroke-linecap="round"/><path d="M598 244.82161470042803 Q587.4 176.2 518 174.82161470042803 Q528.6 243.4 598 244.82161470042803Z" fill="#e2a43c"/><path d="M598 244.82161470042803 Q566.8 199.7 518 174.82161470042803" fill="none" stroke="#f3c86e" stroke-width="2.5" stroke-linecap="round"/><path d="M620 214.82161470042803 Q680.2 214.2 690 154.82161470042803 Q629.8 155.4 620 214.82161470042803Z" fill="#c0603f"/><path d="M620 214.82161470042803 Q662.6 193.6 690 154.82161470042803" fill="none" stroke="#de8a67" stroke-width="2.5" stroke-linecap="round"/><path d="M14.0 513.8 C5.0 495.4 8.6 479.3 14.0 467.8 C19.4 479.3 23.0 495.4 14.0 513.8Z" fill="#4a6a40"/><path d="M10.0 513.8 C1.0 495.4 4.6 479.3 10.0 467.8 C15.4 479.3 19.0 495.4 10.0 513.8Z" fill="#6f9a5f"/><path d="M66.0 514.0 C57.0 495.6 60.6 479.5 66.0 468.0 C71.4 479.5 75.0 495.6 66.0 514.0Z" fill="#4a6a40"/><path d="M62.0 514.0 C53.0 495.6 56.6 479.5 62.0 468.0 C67.4 479.5 71.0 495.6 62.0 514.0Z" fill="#6f9a5f"/><path d="M118.0 513.4 C109.0 495.0 112.6 478.9 118.0 467.4 C123.4 478.9 127.0 495.0 118.0 513.4Z" fill="#4a6a40"/><path d="M114.0 513.4 C105.0 495.0 108.6 478.9 114.0 467.4 C119.4 478.9 123.0 495.0 114.0 513.4Z" fill="#6f9a5f"/><path d="M170.0 512.1 C161.0 493.7 164.6 477.6 170.0 466.1 C175.4 477.6 179.0 493.7 170.0 512.1Z" fill="#4a6a40"/><path d="M166.0 512.1 C157.0 493.7 160.6 477.6 166.0 466.1 C171.4 477.6 175.0 493.7 166.0 512.1Z" fill="#6f9a5f"/><path d="M222.0 510.2 C213.0 491.8 216.6 475.7 222.0 464.2 C227.4 475.7 231.0 491.8 222.0 510.2Z" fill="#4a6a40"/><path d="M218.0 510.2 C209.0 491.8 212.6 475.7 218.0 464.2 C223.4 475.7 227.0 491.8 218.0 510.2Z" fill="#6f9a5f"/><path d="M274.0 507.6 C265.0 489.2 268.6 473.1 274.0 461.6 C279.4 473.1 283.0 489.2 274.0 507.6Z" fill="#4a6a40"/><path d="M270.0 507.6 C261.0 489.2 264.6 473.1 270.0 461.6 C275.4 473.1 279.0 489.2 270.0 507.6Z" fill="#6f9a5f"/><path d="M326.0 504.5 C317.0 486.1 320.6 470.0 326.0 458.5 C331.4 470.0 335.0 486.1 326.0 504.5Z" fill="#4a6a40"/><path d="M322.0 504.5 C313.0 486.1 316.6 470.0 322.0 458.5 C327.4 470.0 331.0 486.1 322.0 504.5Z" fill="#6f9a5f"/><path d="M378.0 501.0 C369.0 482.6 372.6 466.5 378.0 455.0 C383.4 466.5 387.0 482.6 378.0 501.0Z" fill="#4a6a40"/><path d="M374.0 501.0 C365.0 482.6 368.6 466.5 374.0 455.0 C379.4 466.5 383.0 482.6 374.0 501.0Z" fill="#6f9a5f"/><path d="M430.0 497.1 C421.0 478.7 424.6 462.6 430.0 451.1 C435.4 462.6 439.0 478.7 430.0 497.1Z" fill="#4a6a40"/><path d="M426.0 497.1 C417.0 478.7 420.6 462.6 426.0 451.1 C431.4 462.6 435.0 478.7 426.0 497.1Z" fill="#6f9a5f"/><path d="M482.0 493.1 C473.0 474.7 476.6 458.6 482.0 447.1 C487.4 458.6 491.0 474.7 482.0 493.1Z" fill="#4a6a40"/><path d="M478.0 493.1 C469.0 474.7 472.6 458.6 478.0 447.1 C483.4 458.6 487.0 474.7 478.0 493.1Z" fill="#6f9a5f"/><path d="M534.0 489.1 C525.0 470.7 528.6 454.6 534.0 443.1 C539.4 454.6 543.0 470.7 534.0 489.1Z" fill="#4a6a40"/><path d="M530.0 489.1 C521.0 470.7 524.6 454.6 530.0 443.1 C535.4 454.6 539.0 470.7 530.0 489.1Z" fill="#6f9a5f"/><path d="M638.0 481.5 C629.0 463.1 632.6 447.0 638.0 435.5 C643.4 447.0 647.0 463.1 638.0 481.5Z" fill="#4a6a40"/><path d="M634.0 481.5 C625.0 463.1 628.6 447.0 634.0 435.5 C639.4 447.0 643.0 463.1 634.0 481.5Z" fill="#6f9a5f"/><path d="M690.0 478.1 C681.0 459.7 684.6 443.6 690.0 432.1 C695.4 443.6 699.0 459.7 690.0 478.1Z" fill="#4a6a40"/><path d="M686.0 478.1 C677.0 459.7 680.6 443.6 686.0 432.1 C691.4 443.6 695.0 459.7 686.0 478.1Z" fill="#6f9a5f"/><path d="M742.0 475.2 C733.0 456.8 736.6 440.7 742.0 429.2 C747.4 440.7 751.0 456.8 742.0 475.2Z" fill="#4a6a40"/><path d="M738.0 475.2 C729.0 456.8 732.6 440.7 738.0 429.2 C743.4 440.7 747.0 456.8 738.0 475.2Z" fill="#6f9a5f"/><path d="M794.0 472.9 C785.0 454.5 788.6 438.4 794.0 426.9 C799.4 438.4 803.0 454.5 794.0 472.9Z" fill="#4a6a40"/><path d="M790.0 472.9 C781.0 454.5 784.6 438.4 790.0 426.9 C795.4 438.4 799.0 454.5 790.0 472.9Z" fill="#6f9a5f"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap two">
+    <h2>Life is about so much more than academic achievement</h2>
+    <div>
+      <p class="lead">We live in an ever-changing world, yet our approach to education has not always evolved to reflect the changing needs of our children.</p>
+      <p>For many children, the pressures of the curriculum, academic expectations and the demands of a busy school environment can feel overwhelming. Increasingly, families are looking for different ways to support their children’s learning, emotional wellbeing and personal development.</p>
+      <p>Doing Things Differently offers a nurturing, child-centred approach to education that recognises that life is about so much more than academic achievement.</p>
+      <p>Every child has a unique combination of strengths, interests, talents and abilities. These deserve to be recognised, nurtured and celebrated, even when they do not fit within traditional measures of success.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band values" aria-labelledby="values-h">
+  <div class="wrap">
+    <h2 id="values-h">Children learn best when they feel safe, understood, valued and connected</h2>
+    <p>By taking the time to build trusting relationships and understand each child’s individual needs, we can create meaningful learning experiences without unnecessary pressure. Our approach places emotional wellbeing, confidence, creativity, curiosity, independence and enjoyment alongside academic development.</p>
+    <ul class="vgrid">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 29s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 28 15c0 7.5-11 14-11 14z" fill="#e58b6b"/></svg>Emotional wellbeing</li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4l3.6 8.4 9 .8-6.8 6 2 8.8L17 23.4 9.2 28l2-8.8-6.8-6 9-.8z" fill="#e0a73f"/></svg>Confidence</li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 26c6-1 4-8 10-14l4 4c-6 6-13 4-14 10z" fill="#e58b6b"/><path d="M20 10l5-5 4 4-5 5z" fill="#e0a73f"/></svg>Creativity</li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="14" cy="14" r="8" fill="none" stroke="#e0a73f" stroke-width="3.5"/><path d="M20 20l8 8" stroke="#e0a73f" stroke-width="4" stroke-linecap="round"/></svg>Curiosity</li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 30V14" stroke="#a9c296" stroke-width="3" stroke-linecap="round"/><path d="M17 16c0-6 5-10 11-10 0 6-5 10-11 10zM17 21c0-5-4-8-9-8 0 5 4 8 9 8z" fill="#a9c296"/></svg>Independence</li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#e0a73f"/><path d="M11 19c2 4 10 4 12 0" fill="none" stroke="#3d5a3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="13" cy="14" r="1.8" fill="#3d5a3a"/><circle cx="21" cy="14" r="1.8" fill="#3d5a3a"/></svg>Enjoyment</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band who" id="who">
+  <div class="wrap">
+    <h2>Who it’s for</h2>
+    <p>Personalised educational support for children who need something different from a typical school day.</p>
+    <div class="cards">
+      <div class="card"><div class="dot" style="background:#7f9a70"></div><h3>Home-educated children</h3><p>Daytime sessions to add structure and fresh ideas to learning at home.</p></div>
+      <div class="card"><div class="dot" style="background:#e0a73f"></div><h3>Children with SEND</h3><p>Learning shaped around each child’s needs, strengths and pace, by someone with SENCO experience.</p></div>
+      <div class="card"><div class="dot" style="background:#c0603f"></div><h3>School-related anxiety or avoidance</h3><p>A calm, low-pressure setting for children who are finding school too much right now.</p></div>
+      <div class="card"><div class="dot" style="background:#3d5a3a"></div><h3>Anyone who learns differently</h3><p>For children who simply benefit from an alternative approach to learning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sessions" id="sessions">
+  <div class="wrap">
+    <h2>Sessions</h2>
+    <p>I offer a few hours of sessions during the school day.</p>
+    <!-- EDIT ME: replace each yellow "to be added" with the real details, then delete this comment. -->
+    <dl class="facts">
+      <div><dt>When</dt><dd><span class="todo">Days and times to be added</span></dd></div>
+      <div><dt>Where</dt><dd><span class="todo">Location to be added</span></dd></div>
+      <div><dt>Ages</dt><dd><span class="todo">Age range to be added</span></dd></div>
+      <div><dt>Group size</dt><dd><span class="todo">One-to-one or small group – to be added</span></dd></div>
+      <div><dt>Cost</dt><dd><span class="todo">Price per session to be added</span></dd></div>
+      <div><dt>Safeguarding</dt><dd><span class="todo">DBS and insurance details to be added</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <img class="mark" src="logo.svg" alt="" width="200" height="200">
+    <div>
+      <h2>About</h2>
+      <p class="lead">Doing Things Differently is led by a qualified primary school teacher with SENCO experience.</p>
+      <p>It provides personalised educational support for children with SEND, children experiencing school-related anxiety and those who benefit from an alternative approach to learning.</p>
+      <!-- EDIT ME: add a sentence or two in your own words: your name, your background, and why you started this. -->
+      <p><span class="todo">A short personal introduction to be added</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band quote" aria-label="Our belief">
+  <blockquote>Because success looks different for every child, and sometimes, we simply need to do things differently.</blockquote>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>If you think your child might benefit, I’d love to hear from you. Tell me a little about them and what you’re looking for, and we can arrange an informal chat.</p>
+    <!-- EDIT ME: put the real email address in BOTH places below (the link and the visible text). -->
+    <p class="addr">hello@example.com</p>
+    <a class="btn" href="mailto:hello@example.com?subject=Enquiry%20about%20sessions">Email me</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Doing Things Differently</p>
+    <p>Because success looks different for every child.</p>
+  </div>
+</footer>
+
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
