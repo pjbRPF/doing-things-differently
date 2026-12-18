@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Doing Things Differently</title>
+  <defs>
+    <clipPath id="plane"><path d="M6 31 L60 5 L37 58 L29 38 Z"/></clipPath>
+  </defs>
+  <!-- pink ink: a round dot -->
+  <circle cx="24" cy="40" r="19" fill="#ff48b0"/>
+  <!-- blue ink: a paper aeroplane heading off on its own course -->
+  <path d="M6 31 L60 5 L37 58 L29 38 Z" fill="#0078bf"/>
+  <!-- where the two inks overprint (multiply of pink and blue) -->
+  <circle cx="24" cy="40" r="19" fill="#002284" clip-path="url(#plane)"/>
+  <!-- the fold, knocked out to paper -->
+  <path d="M29 38 L60 5" stroke="#f6f2e9" stroke-width="3" stroke-linecap="round"/>
+</svg>
