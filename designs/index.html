@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Doing Things Differently | Website designs</title>
+<meta name="description" content="Compare four new designs for Doing Things Differently and revisit the other versions.">
+<link rel="icon" type="image/svg+xml" href="../garden/icon.svg">
+<style>
+@font-face{font-family:DM;src:url(../nature/fonts/dm-sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Newsreader;src:url(../nature/fonts/newsreader.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1320px;padding:0 clamp(1.35rem,5vw,4.2rem) 5rem;background:#f9fbf9;color:#173e36;font:400 1.04rem/1.5 DM,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+header,.heading,.brand,.switch{display:flex;align-items:center;gap:1rem}
+header,.heading{justify-content:space-between;flex-wrap:wrap}
+header{padding:1.5rem 0;border-bottom:1px solid #183d322f}
+header a{font-size:1rem}
+.brand{gap:.65rem;font-size:1.18rem;letter-spacing:-.035em;font-weight:650;line-height:1.13}
+.brand img{width:2.65rem}
+.heading{margin:3.6rem 0 2.2rem;gap:1.5rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:450 clamp(2.5rem,4.8vw,4rem)/1.08 Newsreader,Georgia,serif;letter-spacing:-.045em}
+.heading p{margin-top:.45rem;color:#435c55}
+.switch{gap:.2rem;background:#e7f0ea;padding:.3rem;border-radius:3rem}
+.switch[hidden]{display:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.52rem;background:none;border:0;font:550 1rem DM,Arial;color:inherit;min-height:44px;padding:.65rem 1rem;border-radius:3rem;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#1c5145}
+button svg{stroke:currentColor;fill:none;stroke-width:1.7;width:1.25rem;height:1.25rem}
+:focus-visible{outline:3px solid #146850;outline-offset:5px}
+.collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.8rem 2.3rem}
+.collection a{text-decoration:none;display:block}
+.preview{overflow:hidden;border-radius:12px;border:1px solid #244c421c;background:#edf2ef;aspect-ratio:1.6}
+.preview img{width:100%;display:block;transition:transform .45s}
+.collection a:hover img{transform:scale(1.024)}
+.collection a:hover h2,.collection a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+h2,h3{font-size:2.05rem;letter-spacing:-.035em;margin:1.15rem 0 .24rem}
+.collection p{font-size:1.01rem;color:#425b53}
+.phones{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.phones .preview{aspect-ratio:390/844}
+details{margin-top:3.1rem;border-block:1px solid #183d322f;scroll-margin:1rem}
+summary{cursor:pointer;font-size:1.14rem;font-weight:600;padding:1.55rem 0;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:1.7rem;line-height:1}
+details[open] summary::after{content:'−'}
+.earlier{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;padding-bottom:2rem}
+.earlier h3{font-size:1.6rem}
+@media(max-width:940px){.phones,.earlier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){
+ header{padding-block:1.2rem}.brand{font-size:1rem;gap:.45rem}.brand img{width:2.2rem}header a{font-size:.94rem}
+ .heading{margin:2.15rem 0 1.65rem;gap:1.25rem}.heading p{margin-top:.25rem}
+ .collection{grid-template-columns:1fr;gap:2.2rem}
+ .phones .preview{max-width:320px;margin:auto}
+ .earlier{grid-template-columns:1fr 1fr;gap:1.2rem}.earlier h3{font-size:1.4rem}
+ h2{font-size:1.9rem;margin-top:1rem}
+}
+@media(prefers-reduced-motion:reduce){.collection a:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="../garden/icon.svg" width="42" height="42" alt=""><span>Doing Things<br>Differently</span></div><a href="#earlier" id="previous">Other designs</a></header>
+<main>
+  <div class="heading">
+    <div><h1>Four new designs</h1><p>Choose a preview to explore the full website.</p></div>
+    <div class="switch" role="group" aria-label="Preview size" hidden>
+      <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Desktop</button>
+      <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="2.8"/><path d="M10 19.3h4"/></svg>Mobile</button>
+    </div>
+  </div>
+  <div class="collection" id="new">
+    <a href="../garden/"><div class="preview"><img src="garden.webp" alt=""></div><h2>Garden</h2><p>Plant a seed and watch a new flower grow alongside the others.</p></a>
+    <a href="../meadow/"><div class="preview"><img src="meadow.webp" alt=""></div><h2>Meadow</h2><p>Follow the path to the oak, then switch from daylight to moonlight.</p></a>
+    <a href="../wildflower/"><div class="preview"><img src="wildflower.webp" alt=""></div><h2>Wildflower</h2><p>Pick a wildflower to change the illustration and colours.</p></a>
+    <a href="../stillwater/"><div class="preview"><img src="stillwater.webp" alt=""></div><h2>Stillwater</h2><p>Explore support for your child or pause to make a ripple on the lake.</p></a>
+  </div>
+  <details id="earlier">
+    <summary>Other designs</summary>
+    <div class="collection earlier">
+      <a href="../"><div class="preview"><img src="original.webp" loading="lazy" alt=""></div><h3>Original</h3></a>
+      <a href="../calm-cairn/"><div class="preview"><img src="calm-cairn.webp" loading="lazy" alt=""></div><h3>Cairn</h3></a>
+      <a href="../calm-river/"><div class="preview"><img src="calm-river.webp" loading="lazy" alt=""></div><h3>River</h3></a>
+      <a href="../blocks/"><div class="preview"><img src="blocks.webp" loading="lazy" alt=""></div><h3>Blocks</h3></a>
+      <a href="../riso/"><div class="preview"><img src="riso.webp" loading="lazy" alt=""></div><h3>Riso</h3></a>
+      <a href="../notebook/"><div class="preview"><img src="notebook.webp" loading="lazy" alt=""></div><h3>Notebook</h3></a>
+    </div>
+  </details>
+</main>
+<script>
+const section=document.querySelector('#new');
+const controls=document.querySelector('.switch');
+const buttons=controls.querySelectorAll('button');
+const previews=[...section.querySelectorAll('img')].map(image=>[image,image.getAttribute('src')]);
+function update(mobile) {
+  section.classList.toggle('phones',mobile);
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===Number(mobile))));
+  previews.forEach(([image,src])=>{image.src=mobile?src.replace('.webp','-phone.webp'):src});
+}
+buttons.forEach((button,i)=>button.addEventListener('click',()=>update(i===1)));
+controls.hidden=false;
+const previous=document.querySelector('#earlier');
+document.querySelector('#previous').addEventListener('click',()=>{previous.open=true});
+if (location.hash==='#earlier') previous.open=true;
+</script>
+</body>
+</html>
